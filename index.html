@@ -22,14 +22,17 @@
 <header>
 
     <a class="brand" href="#home">
-        PIZZA CAFE
-        <small>SAN FERNANDO · BUKIDNON</small>
+        <img src="assets/logo.png" alt="Pizza Cafe logo">
+        <div>
+            PIZZA CAFE
+            <small>SAN FERNANDO · BUKIDNON</small>
+        </div>
     </a>
 
     <nav class="navbar">
 
         <ul>
-            <li><a href="#home">Home</a></li>
+            <li><a class="active" href="#home">Home</a></li>
             <li><a href="#menu">Menu</a></li>
             <li><a href="#events">Pop-up Events</a></li>
             <li><a href="#gallery">Gallery</a></li>
@@ -196,20 +199,36 @@
 about us -->
 
 
-<section class="section" id="about">
+<section class="about" id="about">
 
-    <h2>About Us</h2>
+    <div class="about-logo">
+        <img src="assets/logo.png" alt="Pizza Cafe logo">
+    </div>
 
-    <p>
-        Pizza Cafe - San Fernando is a local cafe in
-        Halapitan (Poblacion), San Fernando, Bukidnon.
+    <div class="about-text">
+        <h2>About Us</h2>
 
-        We serve pizza, pasta, chicken, meals, coffee,
-        milk tea, and desserts.
+        <p>
+            Pizza Cafe - San Fernando is a local cafe in Halapitan
+            (Poblacion), San Fernando, Bukidnon. It is a cozy spot for
+            family meals, catching up with friends, or taking a quiet
+            coffee break.
+        </p>
 
-        You can dine in, take out, order delivery,
-        or book our Pop-up Cafe for your events.
-    </p>
+        <p>
+            Our menu has pizza, pasta, chicken, and all-day breakfast
+            meals, plus coffee, milk tea, refreshments, and desserts.
+            Whether you are very hungry or only want something sweet,
+            there is something for you.
+        </p>
+
+        <p>
+            You can dine in, take out, or order delivery. For birthdays,
+            weddings, and school events, you can also book our Pop-up Cafe.
+        </p>
+
+        <a class="button" href="https://www.facebook.com/profile.php?id=61560666033008" target="_blank">Visit Our Facebook Page</a>
+    </div>
 
 </section>
 
@@ -228,16 +247,16 @@ about us -->
         </p>
     </div>
 
-    <form>
+    <form id="inquiryForm" novalidate>
 
         <label>Your Name</label>
-        <input type="text" placeholder="Enter your name">
+        <input type="text" id="name" placeholder="Enter your name">
 
         <label>Phone Number</label>
-        <input type="text" placeholder="09XX XXX XXXX">
+        <input type="text" id="phone" placeholder="09XX XXX XXXX">
 
         <label>Type of Request</label>
-        <select>
+        <select id="type">
             <option>Pop-Up Event</option>
             <option>Food Catering</option>
             <option>Private Event</option>
@@ -245,12 +264,13 @@ about us -->
         </select>
 
         <label>Preferred Date</label>
-        <input type="date">
+        <input type="date" id="date">
 
         <label>Message</label>
-        <textarea placeholder="Enter your message..."></textarea>
+        <textarea id="message" placeholder="Enter your message..."></textarea>
 
-        <button type="button">Send Inquiry </button>
+        <button type="submit">Send Inquiry </button>
+        <p id="formMsg" role="status"></p>
 
     </form>
 
@@ -288,7 +308,7 @@ about us -->
             <p>
                 0966 988 2474<br>
                 <a href="mailto:lovepablo17@gmail.com">lovepablo17@gmail.com</a><br>
-                <a href="https://www.facebook.com/" target="_blank">Facebook / Messenger</a>
+                <a href="https://www.facebook.com/profile.php?id=61560666033008" target="_blank">Facebook / Messenger</a>
             </p>
         </div>
     </div>
@@ -331,5 +351,6 @@ about us -->
 
 
 
+    <script src="js/script.js"></script>
 </body>
 </html>

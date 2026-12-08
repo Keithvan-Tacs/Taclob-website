@@ -1,7 +1,6 @@
 
 /* BASIC top bar and header */
 
-
 body {
     margin: 0;
     font-family: Arial, sans-serif;
@@ -39,10 +38,6 @@ header {
     justify-content: space-between;
     align-items: center;
     padding: 20px 10%;
-    position: sticky; 
-    top: 0;
-    
-   
 
   
 }
@@ -105,7 +100,7 @@ header {
 
 
 .navbar a:hover,
-.navbar a:focus {
+.navbar a.active {
     background-color: #E8892B;
 }
 
@@ -137,8 +132,6 @@ top bar and header ends */
 .banner-image img {
     width: 100%;
     border-radius: 15px;
-    
-    
 }
 
 
@@ -175,7 +168,7 @@ top bar and header ends */
 .button {
     display: inline-block;
     background-color: #E8892B;
-    color: white;
+    color: #3b2314;
     font-weight: bold;
     text-decoration: none;
     padding: 15px 30px;
@@ -188,11 +181,9 @@ top bar and header ends */
 
 
 .button.outline {
-    background-color: #E8892B;
+    background-color: transparent;
     color: white;
-
 }
-
 
 
 
@@ -426,3 +417,121 @@ footer a {
 
 
 
+
+
+/* ===== Added for JavaScript features ===== */
+
+html { scroll-behavior: smooth; }
+
+#formMsg { margin: 12px 0 0; font-weight: bold; min-height: 1em; }
+
+.gallery img { cursor: pointer; }
+
+.lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    cursor: zoom-out;
+}
+.lightbox.open { display: flex; }
+.lightbox img { max-width: 90%; max-height: 90%; border-radius: 10px; }
+
+
+/* ===== MOBILE / TABLET ===== */
+@media (max-width: 800px) {
+
+    header {
+        flex-direction: column;
+        gap: 12px;
+        padding: 15px 5%;
+        text-align: center;
+    }
+
+    .navbar ul {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .navbar li { float: none; margin: 3px; }
+    .navbar a { padding: 10px 14px; font-size: 14px; }
+
+    /* stack side-by-side sections */
+    .banner,
+    .dark,
+    #inquiry,
+    .footer-columns {
+        flex-direction: column;
+    }
+    .banner, .dark, #inquiry { padding: 40px 5%; gap: 25px; }
+    footer { padding: 40px 5% 20px; }
+    .section { padding: 30px 5% 10px; }
+
+    .banner h1 { font-size: 36px; }
+    .banner-text, .banner-image,
+    .dark-text, .dark-image,
+    .inquiry-info, #inquiry form { flex: none; width: 100%; box-sizing: border-box; }
+
+    .gallery img { width: calc(50% - 8px); }
+
+    .menu-list li { gap: 15px; }
+    .menu-list li span:last-child { white-space: nowrap; }
+}
+
+@media (max-width: 480px) {
+    .gallery img { width: 100%; }
+    .banner h1 { font-size: 30px; }
+    .button { display: block; text-align: center; }
+}
+
+
+/* ABOUT US with logo */
+.about {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    padding: 60px 10%;
+}
+
+.about-logo,
+.about-text {
+    flex: 1;
+}
+
+.about-logo {
+    text-align: center;
+}
+
+.about-logo img {
+    width: 320px;
+    border-radius: 50%;
+}
+
+.about-text h2 {
+    font-size: 34px;
+}
+
+.about-text p {
+    line-height: 1.7;
+}
+
+/* logo beside the brand name */
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.brand img {
+    width: 70px;
+    border-radius: 50%;
+}
+
+@media (max-width: 800px) {
+    .about { flex-direction: column; padding: 40px 5%; gap: 25px; }
+    .about-logo img { width: 220px; }
+    .brand { justify-content: center; }
+}
